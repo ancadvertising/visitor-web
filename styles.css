@@ -547,6 +547,8 @@ tbody tr:hover { background: #fbf9f0; }
 @media (max-width: 47.5rem) {
   .hide-sm { display: none; }
   .main-nav { display: none; }
+  .tabs { flex-wrap: wrap; overflow-x: visible; row-gap: .25rem; }
+  .tabs button { flex: 1 1 auto; }
   .searchbar { grid-template-columns: 1fr; margin-block-start: -1.25rem; }
   .searchbar label { border-inline-start: 0; border-block-start: 1px solid var(--line); padding-block: .5rem; }
   .searchbar label:first-child { border-block-start: 0; }
