@@ -26,7 +26,8 @@
     const net = gross - commission - payFee;
     root.innerHTML =
       '<div class="row-between" style="margin-block-end:1rem"><div><h1 style="font-size:clamp(1.375rem,1.1rem + 1vw,1.75rem)">لوحة العارض</h1>' +
-      '<p class="small muted">' + ex.name + ' · ' + ex.owner + ' · بازار القاهرة الدولي</p></div>' +
+      '<p class="small muted">' + ex.name + ' · ' + ex.owner + ' · بازار القاهرة الدولي</p>' +
+      '<span class="pill teal" style="margin-block-start:.4rem">' + icon('user') + 'داخل بحساب إيفنتا</span></div>' +
       '<div class="row"><a class="btn btn-ghost" href="store.html">' + icon('store') + 'متجري</a>' +
       '<a class="btn btn-primary" href="exhibitor-product.html">' + icon('plus') + 'أضف منتجًا</a></div></div>' +
       '<div class="kpis">' +
@@ -67,7 +68,7 @@
     root.innerHTML =
       '<a class="link-more" href="exhibitor.html" style="margin-block-end:1rem">' + icon('arrowLeft') + 'لوحة العارض</a>' +
       '<div class="split"><section class="card card-pad"><h1 style="font-size:1.375rem">إضافة منتج جديد</h1>' +
-      '<p class="small muted" style="margin-block:.25rem 1rem">المنتج يظهر في متجر البازار مباشرة بعد الحفظ.</p>' +
+      '<p class="small muted" style="margin-block:.25rem 1rem">المنتج يظهر في متجر سوق إفنتا التابع للبازار مباشرة بعد الحفظ، ولا يظهر في إيفنتا.</p>' +
       '<div class="form-grid">' +
       '<label class="field wide"><span class="label">اسم المنتج</span><input class="input" placeholder="مثال: طقم فناجين فخار يدوي"></label>' +
       '<label class="field"><span class="label">الفئة</span><select class="select">' + C.content.interestOptions.map(i => '<option>' + i + '</option>').join('') + '</select></label>' +
@@ -102,24 +103,38 @@
     const commission = Math.round(gross * C.commission.percent / 100);
     root.innerHTML =
       '<div class="row-between" style="margin-block-end:1rem"><div><h1 style="font-size:clamp(1.375rem,1.1rem + 1vw,1.75rem)">لوحة الإدارة</h1>' +
-      '<p class="small muted">' + C.brand.name + ' · نظرة على البازارات والعارضين والإعلانات والعمولات</p></div>' +
+      '<p class="small muted">' + C.brand.name + ' · إدارة الإعلانات والعمولة والإعدادات، ومتابعة البازارات المستوردة من إيفنتا</p></div>' +
       '<span class="pill teal">الإصدار التجريبي</span></div>' +
       '<div class="kpis">' +
       '<div class="card kpi"><small>بازارات نشطة</small><strong>' + num(D.bazaars.length) + '</strong><span class="tiny muted">٢ تفتح هذا الأسبوع</span></div>' +
       '<div class="card kpi"><small>العارضون</small><strong>' + num(D.exhibitors.length) + '</strong><span class="tiny muted">+٣ جدد</span></div>' +
       '<div class="card kpi"><small>مبيعات المتجر</small><strong>' + money(gross) + '</strong><span class="trend">+١٨٪</span></div>' +
       '<div class="card kpi"><small>عمولة الموقع</small><strong>' + money(commission) + '</strong><span class="tiny muted">' + pct(C.commission.percent) + ' من كل بيع</span></div></div>' +
+      '<div class="grid grid-2" style="margin-block-start:1.25rem">' +
+      '<section class="card card-pad"><div class="row-between"><b>يُدار من هنا</b><span class="pill ok">تحكم كامل</span></div>' +
+      '<ul class="stack" style="--gap:.4rem;margin-block-start:.75rem;font-size:.875rem;color:var(--muted)">' +
+      '<li>· الإعلانات والمساحات وبيعها.</li><li>· العمولة ورسوم بوابة الدفع.</li><li>· الشحن وإعدادات سوق إفنتا.</li></ul></section>' +
+      '<section class="card card-pad"><div class="row-between"><b>يُدار في إيفنتا</b><span class="pill gold">' + icon('lock') + 'قراءة فقط</span></div>' +
+      '<p class="small muted" style="margin-block:.75rem 0 0">البازارات والعارضون وحساباتهم تُدار في إيفنتا. سوق إفنتا يستورد البازارات النشطة ويعرضها فقط، ولا يضيف بازارًا ولا يعدّله ولا يحذفه.</p></section></div>' +
       '<section class="card card-pad" style="margin-block-start:1.25rem">' +
       '<div class="tabs" role="tablist" id="ad-tabs">' +
       [['bazaars', 'البازارات'], ['exhibitors', 'العارضون'], ['ads', 'الإعلانات والمساحات'], ['payouts', 'العمولات والتحويلات'], ['settings', 'الإعدادات']].map(([k, l], i) =>
         '<button role="tab" aria-selected="' + (i === 0) + '" data-t="' + k + '">' + l + '</button>').join('') + '</div>' +
-      '<div data-panel="bazaars" style="margin-block-start:1rem"><div class="table-wrap"><table><thead><tr><th>البازار</th><th>المدينة</th><th>التواريخ</th><th>العارضون</th><th>الحالة</th></tr></thead><tbody>' +
-      D.bazaars.map(b => '<tr><td>' + b.name + '</td><td>' + b.city + '</td><td>' + dateAr(b.start) + '</td><td>' + num(b.exhibitors) + '</td><td><span class="pill ' + (b.status === 'مفتوح الآن' ? 'ok' : 'gold') + '">' + b.status + '</span></td></tr>').join('') +
+      '<div data-panel="bazaars" style="margin-block-start:1rem">' +
+      '<div class="row-between" style="margin-block-end:.75rem"><p class="small muted">' + icon('lock', 'inline-ico') + 'مستوردة من إيفنتا — عرض فقط، بدون إضافة أو تعديل. آخر استيراد: اليوم ٦:٤٠ م.</p>' +
+      '<span class="pill">' + num(D.bazaars.length) + ' بازار نشط</span></div>' +
+      '<div class="table-wrap"><table><thead><tr><th>البازار</th><th>المدينة</th><th>التواريخ</th><th>العارضون</th><th>الحالة</th><th>المصدر</th></tr></thead><tbody>' +
+      D.bazaars.map(b => '<tr><td>' + b.name + '</td><td>' + b.city + '</td><td>' + dateAr(b.start) + '</td><td>' + num(b.exhibitors) + '</td><td><span class="pill ' + (b.status === 'مفتوح الآن' ? 'ok' : 'gold') + '">' + b.status + '</span></td><td><span class="pill">إيفنتا</span></td></tr>').join('') +
       '</tbody></table></div></div>' +
-      '<div data-panel="exhibitors" hidden style="margin-block-start:1rem"><div class="table-wrap"><table><thead><tr><th>العارض</th><th>المالك</th><th>البازار</th><th>المنتجات</th><th>التقييم</th></tr></thead><tbody>' +
-      D.exhibitors.map(x => '<tr><td>' + x.name + '</td><td>' + x.owner + '</td><td>' + bazaar(x.bazaar).name + '</td><td>' + num(x.products) + '</td><td>★ ' + x.rating + '</td></tr>').join('') +
+      '<div data-panel="exhibitors" hidden style="margin-block-start:1rem">' +
+      '<div class="row-between" style="margin-block-end:.75rem"><p class="small muted">' + icon('lock', 'inline-ico') + 'بيانات العارضين من إيفنتا — عرض فقط. العارض يدخل بنفس بيانات صفحته على إيفنتا.</p>' +
+      '<span class="pill">' + num(D.exhibitors.length) + ' عارضًا</span></div>' +
+      '<div class="table-wrap"><table><thead><tr><th>العارض</th><th>المالك</th><th>البازار</th><th>المنتجات</th><th>التقييم</th><th>الدخول</th></tr></thead><tbody>' +
+      D.exhibitors.map(x => '<tr><td>' + x.name + '</td><td>' + x.owner + '</td><td>' + bazaar(x.bazaar).name + '</td><td>' + num(x.products) + '</td><td>★ ' + x.rating + '</td><td><span class="pill teal">حساب إيفنتا</span></td></tr>').join('') +
       '</tbody></table></div></div>' +
-      '<div data-panel="ads" hidden style="margin-block-start:1rem"><div class="grid grid-2">' +
+      '<div data-panel="ads" hidden style="margin-block-start:1rem">' +
+      '<p class="small muted" style="margin-block-end:.75rem">مساحات سوق إفنتا — تُدار من هنا: تبيعها وتحدد أسعارها وتتابع الحجوزات.</p>' +
+      '<div class="grid grid-2">' +
       C.ads.slots.map(s => '<div class="card card-pad"><div class="row-between"><b>' + s.name + '</b><span class="pill teal">' + money(s.price) + '</span></div>' +
         '<div class="tiny muted" style="margin-block:.25rem 0">' + s.size + ' · ' + s.note + '</div>' +
         '<div class="row" style="gap:.375rem;margin-block-start:.5rem">' +
@@ -145,7 +160,8 @@
       '<div><span>أعلى سعر</span><b>' + money(Math.max(...C.shipping.cities.map(c => c.fee))) + '</b></div>' +
       '<div><span>شحن مجاني فوق</span><b>' + money(C.shipping.freeOver) + '</b></div></div></div></div>' +
       '<div class="card card-pad" style="margin-block-start:1rem"><b>كل هذه القيم تُعدَّل من ملف واحد</b>' +
-      '<p class="small muted" style="margin-block:.375rem 0">الاسم والشعار والعمولة ورسوم الدفع وجدول الشحن وأسعار الإعلانات والعملة — كلها في <code>config.js</code>، ولا تحتاج لمس أي كود آخر.</p></div></div>' +
+      '<p class="small muted" style="margin-block:.375rem 0">الاسم والشعار والعمولة ورسوم الدفع وجدول الشحن وأسعار الإعلانات والعملة — كلها في <code>config.js</code>، ولا تحتاج لمس أي كود آخر.</p>' +
+      '<p class="small muted" style="margin-block:.5rem 0 0">بيانات البازارات والعارضين لا تُعدّل هنا؛ مصدرها إيفنتا وتصل مستوردة للعرض فقط.</p></div></div>' +
       '</section>';
     tabs(root, 'ad-tabs');
   };

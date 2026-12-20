@@ -82,16 +82,25 @@
     const interests = C.content.interestOptions;
     const orders = D.orders.slice(0, 3);
     root.innerHTML =
-      '<div class="split-even">' +
-      '<section class="card card-pad"><h2 style="font-size:1.25rem">تسجيل الدخول</h2>' +
-      '<p class="small muted" style="margin-block:.25rem 1rem">ادخل لمتابعة تذاكرك وطلباتك ومفضلتك.</p>' +
-      '<div class="stack" style="--gap:.875rem">' +
+      '<div class="grid grid-2">' +
+      '<section class="card card-pad" id="exhibitor-login"><div class="row" style="gap:.5rem"><span class="pill teal">' + icon('store') + 'حساب إيفنتا</span></div>' +
+      '<h2 style="font-size:1.25rem;margin-block:.75rem .25rem">دخول العارضين</h2>' +
+      '<p class="small muted">سجّل الدخول ببيانات حسابك على إيفنتا. لا حاجة لإنشاء حساب جديد هنا.</p>' +
+      '<div class="stack" style="--gap:.875rem;margin-block-start:1rem">' +
+      '<label class="field"><span class="label">بريد إيفنتا أو رقم الهاتف</span><input class="input" placeholder="name@mail.com"></label>' +
+      '<label class="field"><span class="label">كلمة مرور إيفنتا</span><input class="input" type="password" placeholder="••••••••"></label>' +
+      '<button class="btn btn-primary btn-block">الدخول بحساب إيفنتا</button>' +
+      '<p class="hint" style="text-align:center">منتجاتك وطلباتك وعروضك تظهر هنا بعد الدخول. حسابك وإدارة بازارك تبقى في إيفنتا.</p></div></section>' +
+      '<section class="card card-pad" id="visitor-login"><div class="row" style="gap:.5rem"><span class="pill">' + icon('user') + 'حساب سوق إفنتا</span></div>' +
+      '<h2 style="font-size:1.25rem;margin-block:.75rem .25rem">دخول الزوار</h2>' +
+      '<p class="small muted">حسابك على سوق إفنتا لمتابعة تذاكرك وطلباتك ومفضلتك.</p>' +
+      '<div class="stack" style="--gap:.875rem;margin-block-start:1rem">' +
       '<label class="field"><span class="label">رقم الهاتف أو البريد</span><input class="input" placeholder="01xxxxxxxxx"></label>' +
       '<label class="field"><span class="label">كلمة المرور</span><input class="input" type="password" placeholder="••••••••"></label>' +
       '<button class="btn btn-primary btn-block">دخول</button>' +
-      '<p class="hint" style="text-align:center">ليس لديك حساب؟ <a href="#signup" style="color:var(--teal);font-weight:800">أنشئ حسابًا</a></p></div></section>' +
-      '<section class="card card-pad" id="signup"><h2 style="font-size:1.25rem">حساب جديد</h2>' +
-      '<p class="small muted" style="margin-block:.25rem 1rem">اختر اهتماماتك لنقترح بازارات وعروضًا تناسبك.</p>' +
+      '<p class="hint" style="text-align:center">ليس لديك حساب؟ <a href="#signup" style="color:var(--teal);font-weight:800">أنشئ حسابًا</a></p></div></section></div>' +
+      '<section class="card card-pad" id="signup" style="margin-block-start:1.25rem"><div class="card-head"><h2 style="font-size:1.25rem">حساب زائر جديد</h2><span class="pill">على سوق إفنتا</span></div>' +
+      '<p class="small muted" style="margin-block:.25rem 1rem">حساب الزائر يُنشأ هنا على سوق إفنتا. اختر اهتماماتك لنقترح بازارات وعروضًا تناسبك.</p>' +
       '<div class="form-grid">' +
       '<label class="field"><span class="label">الاسم</span><input class="input" placeholder="الاسم بالكامل"></label>' +
       '<label class="field"><span class="label">الهاتف</span><input class="input" placeholder="01xxxxxxxxx"></label>' +
@@ -99,7 +108,7 @@
       '<label class="field wide"><span class="label">كلمة المرور</span><input class="input" type="password" placeholder="٨ أحرف على الأقل"></label></div>' +
       '<div class="field" style="margin-block-start:.875rem"><span class="label">اهتماماتي</span>' +
       '<div class="chips">' + interests.map(i => '<button class="chip" type="button">' + i + '</button>').join('') + '</div></div>' +
-      '<button class="btn btn-gold btn-block" style="margin-block-start:1rem">إنشاء الحساب</button></section></div>' +
+      '<button class="btn btn-gold btn-block" style="margin-block-start:1rem">إنشاء الحساب</button></section>' +
       '<section class="card card-pad" style="margin-block-start:1.25rem">' +
       '<div class="card-head"><h2 style="font-size:1.125rem">حسابي بعد الدخول</h2><span class="pill teal">معاينة</span></div>' +
       '<div class="tabs" role="tablist" id="acc-tabs">' +

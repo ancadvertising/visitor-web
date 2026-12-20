@@ -47,7 +47,9 @@
     sparkle: '<path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8L12 4Z"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/>',
     megaphone: '<path d="M4 10v4l10 5V5L4 10Z"/><path d="M14 8.5h3a3 3 0 0 1 0 6h-3"/><path d="M6 15v4"/>',
-    wallet: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M15 12.5h4"/>'
+    wallet: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M15 12.5h4"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    sync: '<path d="M7 17.5a3.6 3.6 0 0 1 .5-7.1 5 5 0 0 1 9.4 1.2 3.2 3.2 0 0 1 .3 5.9"/><path d="M12 12.8v6"/><path d="m9.6 16.2 2.4 2.4 2.4-2.4"/>'
   };
 
   function icon(name, cls) {
@@ -129,7 +131,7 @@
       '<p class="small" style="margin-block-start:.75rem;max-width:28ch">بازارات ومعارض في كل المحافظات، وعروض من العارضين، وتوصيل لكل مدن مصر.</p>' +
       '<div class="parent"><img src="' + b.parentLogo + '" alt="">من ' + b.parentName + '</div></div>' +
       '<div><h4>تصفح</h4><a href="index.html">البازارات</a><a href="store.html">المتجر</a><a href="offers.html">العروض</a><a href="favourites.html">المفضلة</a></div>' +
-      '<div><h4>للعارضين</h4><a href="exhibitor.html">لوحة العارض</a><a href="exhibitor-product.html">أضف منتجًا</a><a href="advertise.html">أعلن معنا</a><a href="admin.html">لوحة الإدارة</a></div>' +
+      '<div><h4>للعارضين</h4><a href="account.html#exhibitor-login">دخول العارضين بحساب إيفنتا</a><a href="exhibitor.html">لوحة العارض</a><a href="exhibitor-product.html">أضف منتجًا</a><a href="advertise.html">أعلن معنا</a><a href="admin.html">لوحة الإدارة</a></div>' +
       '<div><h4>تواصل</h4><a href="tel:' + b.supportPhone.replace(/\s/g, '') + '">' + b.supportPhone + '</a><a href="mailto:' + b.supportEmail + '">' + b.supportEmail + '</a><a href="reception.html">الاستقبال</a></div>' +
       '</div>' +
       '<div class="legal">© ٢٠٢٦ ' + b.name + ' — ' + b.tagline + '. الأسعار بالجنيه المصري وتشمل ضريبة القيمة المضافة حيث تُطبّق.</div>' +

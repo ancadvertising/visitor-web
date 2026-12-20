@@ -74,7 +74,7 @@
         (city === 'كل المدن' || b.city === city) &&
         (type === 'كل الأنواع' || b.type === type) &&
         (!date || (b.start <= date && b.end >= date)));
-      count.textContent = list.length ? num(list.length) + ' بازار في ' + (city === 'كل المدن' ? 'كل المحافظات' : city) : 'لا يوجد بازار مطابق — جرّب مدينة أو نوعًا آخر.';
+      count.textContent = list.length ? num(list.length) + ' بازار في ' + (city === 'كل المدن' ? 'كل المحافظات' : city) + ' · محدّثة من إيفنتا' : 'لا يوجد بازار مطابق — جرّب مدينة أو نوعًا آخر.';
       grid.innerHTML = list.map(bazaarCard).join('') || '<p class="muted">لا نتائج.</p>';
     }
     A.el('#f-city').onchange = e => { city = e.target.value; draw(); };
