@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="قفة">
+  <g fill="none" stroke="#F5D976" stroke-width="3.2" stroke-linecap="round">
+    <path d="M32 3.5v6"/>
+    <path d="M19.5 6.5l3 5.2"/>
+    <path d="M44.5 6.5l-3 5.2"/>
+    <path d="M9.5 14l5.6 3.6"/>
+    <path d="M54.5 14l-5.6 3.6"/>
+  </g>
+  <path d="M24.5 30v-4.2a7.5 7.5 0 0 1 15 0V30" fill="none" stroke="#174950" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M14 28h36a3 3 0 0 1 3 3.1l-2.3 24.4A4 4 0 0 1 46.7 59H17.3a4 4 0 0 1-4-3.5L11 31.1A3 3 0 0 1 14 28z" fill="#174950"/>
+  <circle cx="32" cy="43" r="6.2" fill="#F5D976"/>
+</svg>
