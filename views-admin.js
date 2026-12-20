@@ -194,7 +194,7 @@
       '<section class="hero"><h1>أعلن على ' + C.brand.name + '</h1>' +
       '<p>زوار يبحثون عن منتجات يشترونها فعلًا. مساحات محدودة داخل الصفحات الأكثر زيارة، وأسعار واضحة بدون مزايدة.</p>' +
       '<div class="hero-actions"><a class="btn btn-gold" href="#slots">الأسعار والمساحات</a>' +
-      '<a class="btn btn-ghost" style="border-color:rgba(253,249,234,.45);color:#fdf9ea" href="#book">احجز الآن</a></div></section>' +
+      '<a class="btn btn-ghost" href="#book">احجز الآن</a></div></section>' +
       '<div class="kpis" style="margin-block-start:1.25rem">' +
       '<div class="card kpi"><small>زيارات شهرية</small><strong>٤٢٬٠٠٠</strong><span class="tiny muted">متصفحات فريدة</span></div>' +
       '<div class="card kpi"><small>نسبة النقر</small><strong>٣٫٨٪</strong><span class="trend">أعلى من متوسط السوق</span></div>' +

@@ -19,6 +19,7 @@ const PAGES = [
   ['advertise.html', 'advertise', 'أعلن معنا', 'مساحات إعلانية وأسعار واضحة داخل الموقع.']
 ];
 
+const V = '2';
 const SCRIPTS = [
   'config.js',
   'data.js',
@@ -43,13 +44,13 @@ const html = ([file, page, title, desc]) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=${V}">
 </head>
 <body data-page="${page}" data-title="${title}">
 <div id="site-header"></div>
 <main><div class="wrap" id="page"></div></main>
 <div id="site-footer"></div>
-${SCRIPTS.map(s => `<script src="${s}"></script>`).join('\n')}
+${SCRIPTS.map(s => `<script src="${s}?v=${V}"></script>`).join('\n')}
 </body>
 </html>
 `;

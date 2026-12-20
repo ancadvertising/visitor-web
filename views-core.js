@@ -10,7 +10,7 @@
   function bazaarCard(b) {
     return '<article class="card bazaar-card">' +
       '<a class="bazaar-cover" href="bazaar.html?id=' + b.id + '" style="--tint:' + b.tint + '">' +
-      '<img src="logo-light.svg" alt="">' +
+      '<img src="logo.svg" alt="">' +
       '<span class="pill type-pill">' + b.type + '</span>' +
       '<span class="pill ' + (b.status === 'مفتوح الآن' ? 'ok' : 'gold') + ' status-pill">' + b.status + '</span></a>' +
       '<div class="bazaar-body"><h3><a href="bazaar.html?id=' + b.id + '">' + b.name + '</a></h3>' +
@@ -48,7 +48,7 @@
     root.innerHTML =
       '<section class="hero"><h1>' + C.content.heroTitle + '</h1><p>' + C.content.heroText + '</p>' +
       '<div class="hero-actions"><a class="btn btn-gold" href="#bazaars">استعرض البازارات ' + icon('arrow') + '</a>' +
-      '<a class="btn btn-ghost" style="border-color:rgba(253,249,234,.45);color:#fdf9ea" href="ticket.html">تذكرتي</a></div></section>' +
+      '<a class="btn btn-ghost" href="ticket.html">تذكرتي</a></div></section>' +
       '<div class="searchbar" role="search">' +
       '<label><span>المدينة</span><select id="f-city">' + cities.map(c => '<option>' + c + '</option>').join('') + '</select></label>' +
       '<label><span>النوع</span><select id="f-type">' + types.map(t => '<option>' + t + '</option>').join('') + '</select></label>' +
@@ -98,7 +98,7 @@
     root.innerHTML =
       '<a class="link-more" href="index.html" style="margin-block-end:1rem">' + icon('arrowLeft') + 'كل البازارات</a>' +
       '<div class="card" style="overflow:hidden"><div class="bazaar-cover" style="aspect-ratio:16/4.5;--tint:' + b.tint + '">' +
-      '<img src="logo-light.svg" alt=""></div>' +
+      '<img src="logo.svg" alt=""></div>' +
       '<div class="card-pad"><div class="row-between"><div><span class="pill teal">' + b.type + '</span> ' +
       '<span class="pill ' + (b.status === 'مفتوح الآن' ? 'ok' : 'gold') + '">' + b.status + '</span>' +
       '<h1 style="font-size:clamp(1.5rem,1.1rem+1.6vw,2.125rem);margin-block:.5rem .375rem">' + b.name + '</h1>' +
@@ -148,7 +148,7 @@
       '<div class="row" style="justify-content:center;margin-block-end:1.25rem">' +
       '<span class="pill ok">' + icon('check') + 'تم تأكيد الحضور</span><span class="pill">تذكرة مجانية</span></div>' +
       '<div class="ticket"><div class="ticket-top">' +
-      '<div class="brand-line"><img src="logo-light.svg" alt="">' + C.brand.name + '</div>' +
+      '<div class="brand-line"><img src="logo.svg" alt="">' + C.brand.name + '</div>' +
       '<b style="font-size:1.25rem;color:#fff">' + b.name + '</b>' +
       '<span class="small" style="color:#cfe0d8">' + dateAr(b.start) + ' · ' + b.hours + '</span>' +
       '<span class="small" style="color:#cfe0d8">' + b.venue + ' — ' + b.city + '</span></div>' +
