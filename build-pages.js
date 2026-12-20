@@ -19,7 +19,7 @@ const PAGES = [
   ['advertise.html', 'advertise', 'أعلن معنا', 'مساحات إعلانية وأسعار واضحة داخل الموقع.']
 ];
 
-const V = '3';
+const V = '4';
 const SCRIPTS = [
   'config.js',
   'data.js',
