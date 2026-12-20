@@ -248,7 +248,7 @@ main { padding-block: clamp(1.25rem, 3vw, 2.5rem) 5.5rem; }
   inline-size: clamp(5rem, 12vw, 9rem);
   block-size: clamp(5rem, 12vw, 9rem);
   transform: translateY(-50%);
-  background: url('logo.svg') no-repeat center / contain;
+  background: url('evanta-mark.webp') no-repeat center / contain;
   opacity: .09;
   pointer-events: none;
 }

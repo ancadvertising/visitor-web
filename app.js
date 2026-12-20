@@ -98,7 +98,7 @@
     ];
     return '<header class="site-header"><div class="wrap bar">' +
       '<a class="brand" href="index.html"><img src="' + brand.logo + '" alt=""><span><b>' + brand.name +
-      '</b><small>' + brand.tagline + '</small></span></a>' +
+      '</b><small>' + (brand.tagline === brand.name ? brand.latin : brand.tagline) + '</small></span></a>' +
       '<nav class="main-nav" aria-label="القائمة الرئيسية">' +
       links.map(([href, label, key]) => '<a href="' + href + '"' + (page === key ? ' aria-current="page"' : '') + '>' + label + '</a>').join('') +
       '</nav>' +
@@ -124,10 +124,10 @@
   function footer() {
     const b = C.brand;
     return '<footer class="site-footer"><div class="wrap">' +
-      '<div class="cols"><div><div class="brand"><img src="logo-light.svg" alt=""><span><b>' + b.name +
-      '</b><small>' + b.tagline + '</small></span></div>' +
+      '<div class="cols"><div><div class="brand"><img src="' + b.logo + '" alt=""><span><b>' + b.name +
+      '</b><small>' + (b.tagline === b.name ? b.latin : b.tagline) + '</small></span></div>' +
       '<p class="small" style="margin-block-start:.75rem;max-width:28ch">بازارات ومعارض في كل المحافظات، وعروض من العارضين، وتوصيل لكل مدن مصر.</p>' +
-      '<div class="parent"><img src="' + b.parentLogo + '" alt="">' + b.tagline + '</div></div>' +
+      '<div class="parent"><img src="' + b.parentLogo + '" alt="">من ' + b.parentName + '</div></div>' +
       '<div><h4>تصفح</h4><a href="index.html">البازارات</a><a href="store.html">المتجر</a><a href="offers.html">العروض</a><a href="favourites.html">المفضلة</a></div>' +
       '<div><h4>للعارضين</h4><a href="exhibitor.html">لوحة العارض</a><a href="exhibitor-product.html">أضف منتجًا</a><a href="advertise.html">أعلن معنا</a><a href="admin.html">لوحة الإدارة</a></div>' +
       '<div><h4>تواصل</h4><a href="tel:' + b.supportPhone.replace(/\s/g, '') + '">' + b.supportPhone + '</a><a href="mailto:' + b.supportEmail + '">' + b.supportEmail + '</a><a href="reception.html">الاستقبال</a></div>' +

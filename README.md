@@ -13,7 +13,7 @@
 | `brand.name` | اسم العلامة الظاهر في كل الصفحات |
 | `brand.latin` | الاسم اللاتيني بجانب الشعار |
 | `brand.tagline` | السطر الصغير تحت الشعار |
-| `brand.logo` | مسار الشعار — استبدل `logo.svg` بنفس الاسم |
+| `brand.logo` | مسار الشعار — استبدل ملف الشعار (evanta-mark.webp) بنفس الاسم |
 | `brand.supportPhone` / `supportEmail` | بيانات التواصل في الفوتر |
 | `currency.symbol` / `code` | رمز العملة في كل الأسعار |
 | `commission.percent` | عمولة الموقع على كل عملية بيع |
